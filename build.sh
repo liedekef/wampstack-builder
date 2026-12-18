@@ -18,13 +18,13 @@ set -euo pipefail
 #      - phpMyAdmin: https://www.phpmyadmin.net/downloads/ (all-languages.zip)
 #      - VC redistributable: Apache needs the correct one ...
 # ---------------------------------------------------------------------------
-APACHE_VER="2.4.69"
-APACHE_URL="https://www.apachelounge.com/download/VS18/binaries/httpd-${APACHE_VER}-261002-Win64-VS18.zip"
+APACHE_VER="2.4.72"
+APACHE_URL="https://www.apachelounge.com/download/VS18/binaries/httpd-${APACHE_VER}-261209-Win64-VS18.zip"
 
-PHP_VER="8.5.12"
-PHP_URL="https://windows.php.net/downloads/releases/php-${PHP_VER}-Win32-vs17-x64.zip"
+PHP_VER="8.6.1"
+PHP_URL="https://windows.php.net/downloads/releases/php-${PHP_VER}-Win32-vs18-x64.zip"
 
-MARIADB_VER="13.0.2"
+MARIADB_VER="13.1.2"
 MARIADB_URL="https://archive.mariadb.org/mariadb-${MARIADB_VER}/winx64-packages/mariadb-${MARIADB_VER}-winx64.zip"
 
 PMA_VER="5.2.3"
@@ -85,11 +85,15 @@ INSTALL_DIR="${SCRIPT_DIR}/install-files"
 rm -rf "${BUILD_DIR}"
 mkdir -p "${DOWNLOAD_DIR}" "${PKG_DIR}"
 
-echo "==> Downloading..."
+echo "==> Downloading ${APACHE_URL}"
 curl -fL -o "${DOWNLOAD_DIR}/apache.zip"     "${APACHE_URL}"
+echo "==> Downloading ${PHP_URL}"
 curl -fL -o "${DOWNLOAD_DIR}/php.zip"        "${PHP_URL}"
+echo "==> Downloading ${MARIADB_URL}"
 curl -fL -o "${DOWNLOAD_DIR}/mariadb.zip"    "${MARIADB_URL}"
+echo "==> Downloading ${PMA_URL}"
 curl -fL -o "${DOWNLOAD_DIR}/phpmyadmin.zip" "${PMA_URL}"
+echo "==> Downloading ${VC_REDIST_URL}"
 curl -fL -o "${DOWNLOAD_DIR}/vc_redist.x64.exe" "${VC_REDIST_URL}"
 
 # ---------------------------------------------------------------------------
